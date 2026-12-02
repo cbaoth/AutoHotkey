@@ -177,40 +177,46 @@ MoveActiveWindowToAdjacentDesktop(direction) {
 ;; TODO move launchers and control sequences to separate file (see KeyMap as well)
 ;; {{{ = App Launcher ========================================================
 ;; {{{ - Windows commands + SHIFT (if deactivated) ---------------------------
-;; Re-enable some basic windows key-bindings, but with additional Shift mod
-;; Can be used if windows default keybindings are disabled (done to avoid
-;; unnecessary mappings like Win-1/2/3/...)
-;; Shell commands: https://www.softwareok.com/?seite=faq-Windows-10&faq=41
+;; Re-create some basic windows key-bindings, but with additional Shift modifier.
+;; Can be used if windows default keybindings are disabled. Should be done to
+;; avoid unnecessary and conflicting mappings such as Win-1/2/3/... and more.
+;; Shell commands: Tools\toggle_windows_hotkeys_in_registry.cmd
 
-;; (Alt-)Win+e (f on Colemak) -> Explorer
-;#!f::Run, explorer.exe
+;; Win-Shift-e -> File Explorer (Windows default: Win+e)
+#+e:: Run "explorer.exe"
 
-;; (Shift-)Win+d (on Colemak) -> Show Desktop
+;; Win-Shift-d -> Show desktop (Windows default: Win+d)
 #+d::Run(EnvGet("USERPROFILE") "\AppData\Roaming\Microsoft\Internet Explorer\Quick Launch\Shows Desktop.lnk")
 
-;; (Shift-)Win+r (on Colemak) -> Run-dialog
-;#+r::Run explorer.exe shell:::{2559a1f3-21d7-11d4-bdaf-00c04f60b9f0}
+;; Win-Shift-r (on Colemak) -> Run-dialog
+;; NOTE dedicated binding currently not needed, control sequence `Win+r, r` does the same
+;#+r::Run("shell:::{2559a1f3-21d7-11d4-bdaf-00c04f60b9f0}")
+;; }}} - END: Windows commands + SHIFT (if deactivated) ----------------------
 
-;; Win+return -> Terminal
+;; {{{ - Terimals ------------------------------------------------------------
+;; Win-return -> Terminal
 ;; Full app list: "Get-AppxPackage | findstr -i terminal" / "shell:AppsFolder"
 #Enter:: Run("shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App")
 ;;#Enter::Run("shell:AppsFolder\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe!App")
 #+Enter:: Run('*RunAs "shell:AppsFolder\Microsoft.WindowsTerminal_8wekyb3d8bbwe!App"')
-;; }}} - END: Windows commands + SHIFT (if deactivated) ----------------------
 
-;; {{{ - Putty ---------------------------------------------------------------
-;; Define ssh hotkeys based on current host (map Win-F* to putty profiles)
-#HotIf !WinActive("ahk_exe msrdc.exe") && RegExMatch(A_ComputerName, "i)^de\d+") ; Work host?
-#F2::Run(PUTTY " -load `"saito (remote)`"")
-#HotIf !WinActive("ahk_exe msrdc.exe")
+;; Win-Alt-F1 -> Putty
+#!F1:: Run(PUTTY)
+;; Win-F1 -> SSH connect using PuTTY profile 11001001.org
+#F1::Run(PUTTY " -load `"11001001.org`"")
 
-#HotIf !WinActive("ahk_exe msrdc.exe") && !RegExMatch(A_ComputerName, "i)^de\d+") ; Non-work host?
+;; Win-F2 (at work) -> SSH connect using PuTTY profile "saito (remote)"
+;; Work host (hostname matches ^de\d+)
+; NOTE disabled for the time being (VPN only, not available / appropriate at work)
+;#HotIf !WinActive("ahk_exe msrdc.exe") && RegExMatch(A_ComputerName, "i)^DE\d+") ; Work hostname begins with `DE*`
+;#F2::Run(PUTTY " -load `"saito (remote)`"")
+;#HotIf !WinActive("ahk_exe msrdc.exe")
+
+;; Win-F2 (at home) -> SSH connect using PuTTY profile "saito"
+#HotIf !WinActive("ahk_exe msrdc.exe") && !RegExMatch(A_ComputerName, "i)^DE\d+") ; Non-work hostname
 #F2::Run(PUTTY " -load `"saito`"")
 #HotIf !WinActive("ahk_exe msrdc.exe")
-
-#F1::Run(PUTTY " -load `"11001001.org`"")  ; Win-F1 -> SSH to 11001001.org
-#!F1::Run(PUTTY) ; Win-Alt-F1 -> open Putty
-;; }}} - END: Putty ----------------------------------------------------------
+;; }}} - END: Terminals ------------------------------------------------------
 
 ;; {{{ - Win-R, [Key] control sequences --------------------------------------
 ;; Win-R, [Key] - Emacs/Screen/Tmux-like control sequence
