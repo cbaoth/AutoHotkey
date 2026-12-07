@@ -4,74 +4,31 @@
 global DP_SETDPI := "SetDpi.exe"
 
 ;; {{{ = Hotkeys =============================================================
-;; display tweaks control sequence
-#d::
-{
-  global DP_SETDPI
-  local tt_text := "
-  (
-Change display settings of display with mouse pointer in it.
-Enter key a sequence e.g. "r1" to set 4K UHD resolution.
+;; Win-d: display mode (overlay, see Modes.ahk). Only on motoko (needs SetDpi.exe and the dedicated GPU).
+;; Changes the display with the mouse pointer in it.
+;; TODO more settings (not implemented yet, each with a [key] in the mode once they work):
+;; - resolution: 3840 × 2160 [16:9 4K UHD], 3840 × 1600 [24:10 UW4K/WQHD+], 2560 × 1440 [16:9 (W)QHD/1440p]
+;;   (https://www.autohotkey.com/boards/viewtopic.php?t=65908)
+;; - refresh rate: 60 / 120 / 144 Hz (potentially in combination with the resolution)
+;; - output color depth: 8 bpc [24-bit True Color], 10 bpc [30-bit Deep Color]
+;; - presets per host (e.g. Regular [3840 × 2160 @120Hz 100%])
+#HotIf ModeIsMotoko() && !WinActive("ahk_exe msrdc.exe")
+#d::DisplayMode()
 
-Change Display Resolution:
-- r1: 3840 × 2160 [16:9 4K UHD]
-- r2: 3840 × 1600 [24:10 UW4K/WQHD+]
-- r3: 2560 × 1440 [16:9 (W)QHD/1440p]
-
-Change Refresh Rate (Frequency):
-- f1: 60 Hz
-- f2: 120 Hz
-- f3: 144 Hz
-
-Change Output Color Depth:
-- c1: 8 bpt [24-bit True Color]
-- c2: 10 bpc [30-bit Deep Color]
-
-Change Scale:
-- s1: 100%
-- s2: 125%
-- s3: 150%
-- s4: 175%
-- s5: 200%
-- s6: 225%
-
-Change Preset [Motoko]:
-- p1: Regular [3840 × 2160 @120Hz 100%]
-- p2: Regular [3840 × 2160 @120Hz 100%]
-- p3: Regular [3840 × 2160 @120Hz 100%]
-  )"
-  ;; TODO presets per host, currently Motoko only, must be conditional
-  ToolTip(tt_text)
-  key := dpReadKeySequence(2)
-  switch key {
-    ; TODO set resolutions (see tt_text)
-    ;case "r1": Run("... 3840 2160")
-    ;case "r2": Run("... 3840 1600")
-    ;case "r3": Run("... 2560 1440")
-    ;https://www.autohotkey.com/boards/viewtopic.php?t=65908
-    ; TODO set frequency (potentially in combination with the above)
-    ; set scale (see tt_text)
-    case "s1": Run(DP_SETDPI " 100")
-    case "s2": Run(DP_SETDPI " 125")
-    case "s3": Run(DP_SETDPI " 150")
-    case "s4": Run(DP_SETDPI " 175")
-    case "s5": Run(DP_SETDPI " 200")
-    case "s6": Run(DP_SETDPI " 225")
-    ; set common combination
-  }
+DisplayMode() {
+  ModeRun({title: "Display", kind: "normal"
+    , lines: ["Scale: [1] 100% · [2] 125% · [3] 150% · [4] 175% · [5] 200% · [6] 225%"]
+    , onKey: DisplayModeKey})
 }
+
+DisplayModeKey(key) {
+  static scales := Map("1", 100, "2", 125, "3", 150, "4", 175, "5", 200, "6", 225)
+  if scales.Has(key)
+    return () => Run(DP_SETDPI " " scales[key])
+  return "stay"
+}
+#HotIf !WinActive("ahk_exe msrdc.exe")
 ;; }}} = END: Hotkeys ========================================================
-
-dpReadKeySequence(length := 1) {
-  local key := ""
-  try ; read case-sensitive with length 1 with 5 sec. timeout
-    ihKey := InputHook("C L" length " T5"), ihKey.Start(), ihKey.Wait(), key := ihKey.Input
-  removeToolTip()
-  ;if (ihKey.EndReason = "Timeout") {
-  ;  return ""
-  ;}
-  return key
-}
 
 ; MWAGetMonitorMouseIsIn() ; we didn't actually need the "Monitor = 0"
 ; {

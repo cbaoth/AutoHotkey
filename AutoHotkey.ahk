@@ -71,6 +71,9 @@ OnClipboardChange(clipChanged, -1)
 ;; Some hotkeys for window management
 #Include "Incl\WindowManagement.ahk"
 
+;; Sway-style mode keys: Win-x window mode, Win-Esc system mode
+#Include "Incl\Modes.ahk"
+
 ;; Bind *#F8 hotkeys to window detail tracking tooltip
 #Include "Incl\WindowTracking.ahk"
 
@@ -80,18 +83,34 @@ OnClipboardChange(clipChanged, -1)
 ;; WARNING low level built in windows shortcuts will (most likely) interefre unless they are disabled (see
 ;;   `toggle_windows_hotkeys_in_registry.cmd` for details)
 ;; Simple solution for virtual desktop navigation and window management
-;; Win-q/w: Desktop previous/next
-#q::Send("#^{Left}")
-#w::Send("#^{Right}")
+;; Win-a/s: Desktop previous/next (sway: workspace prev/next)
+#a::Send("#^{Left}")
+#s::Send("#^{Right}")
 
-;; Win-Shift-q/w: Desktop previous/next moving currently active window to target desktop
-#+q::MoveActiveWindowToAdjacentDesktop("Left")
-#+w::MoveActiveWindowToAdjacentDesktop("Right")
+;; Win-Shift-a/s: Desktop previous/next moving currently active window to target desktop
+#+a::MoveActiveWindowToAdjacentDesktop("Left")
+#+s::MoveActiveWindowToAdjacentDesktop("Right")
+
+;; Window moved by the last Win-Shift-a/s. While Win and Shift stay held, further a/s presses keep
+;; moving that window even if focus lagged behind (the target desktop may show another window).
+;; Cleared as soon as either key is released, then the focused window is used again.
+global lastMovedHwnd := 0
+
+ClearLastMoved() {
+  global lastMovedHwnd
+  if !(GetKeyState("LWin") || GetKeyState("RWin")) || !GetKeyState("Shift") {
+    lastMovedHwnd := 0
+    SetTimer(ClearLastMoved, 0)
+  }
+}
 
 MoveActiveWindowToAdjacentDesktop(direction) {
-  ;; Buffer other hotkeys (e.g. a quick Win-q back) until the window is unpinned again.
+  global lastMovedHwnd
+  ;; Buffer other hotkeys (e.g. a quick Win-a back) until the window is unpinned again.
   Critical("On")
-  if !(hwnd := WinExist("A")) {
+  if (lastMovedHwnd && WinExist(lastMovedHwnd)) {
+    hwnd := lastMovedHwnd
+  } else if !(hwnd := WinExist("A")) {
     return
   }
   ;; Pin temporarily so the window follows the desktop switch, then unpin on the new desktop.
@@ -120,7 +139,17 @@ MoveActiveWindowToAdjacentDesktop(direction) {
   if !wasPinned {
     try VirtualDesktop.PinWindow(hwnd, false)
   }
-  try WinActivate(hwnd)
+  ;; Raise and focus the moved window (it may sit behind e.g. a maximized window of the target desktop)
+  loop 10 {
+    try {
+      WinActivate(hwnd)
+      if WinWaitActive(hwnd, , 0.1) {
+        break
+      }
+    }
+  }
+  lastMovedHwnd := hwnd
+  SetTimer(ClearLastMoved, 30)
 }
 
 ;; Bin *F10 hotkeys to confine mouse to active window
@@ -218,36 +247,7 @@ MoveActiveWindowToAdjacentDesktop(direction) {
 #HotIf !WinActive("ahk_exe msrdc.exe")
 ;; }}} - END: Terminals ------------------------------------------------------
 
-;; {{{ - Win-R, [Key] control sequences --------------------------------------
-;; Win-R, [Key] - Emacs/Screen/Tmux-like control sequence
-#r::{
-  ToolTip("r: run, e: code, (+)p: ps, (+)c: cmd")
-  ihKey := InputHook("C L1 T2"), ihKey.Start(), ihKey.Wait(), Key := ihKey.Input ; Read case-sens. length 1 w/ 2sec timeout
-  removeToolTip()
-  if (ihKey.EndReason == "Timeout") {
-    return
-  }
-  ;REMOVED StringCaseSense, On ; Parse case sensitive (in this context only)
-  switch Key {
-    ; r: run run-dialog
-    case "r": FileDlg := ComObject("Shell.Application").FileRun, FileDlg := ""
-    ; e: run windows explorer
-    ;case "e": Run "explorer.exe"
-    ; e: focus/run vs code editor
-    case "e": focusOrRun("code.exe")
-    ; (shift)p: run powershell (as admin)
-    case "p": Run 'powershell.exe -NoExit -Command cd C:\; cd "' HOME '"; "' HOME_DRIVE '"'
-    case "P": Run '*RunAs powershell.exe -NoExit -Command cd c:\; cd "' HOME '"; "' HOME_DRIVE '"'
-    ; (shift)c: run cmd (as admin)
-    case "c": Run A_ComSpec ' /K cd c:\ & cd "' HOME '"' HOME_DRIVE '"'
-    case "C": Run '*RunAs "' A_ComSpec '" /K cd c:\ & cd "' HOME '" "' %HOME_DRIVE% '"'
-    ; k: focus/run keepassxc
-    case "k": focusOrRun("C:\Program Files\KeePassXC\KeePassXC.exe")
-    ;;; w: focus/run web browser
-    ;case "b": focusOrRun("firefox.exe")
-  }
-}
-;; }}} - END: Win-R, [Key] control sequences ---------------------------------
+;; Win-r, [Key] sequence: moved to the run mode (Win-Shift-Space) in Incl\Modes.ahk, Win-r is free (sway: unused)
 
 ;; {{{ - Others --------------------------------------------------------------
 #HotIf !WinActive("ahk_exe msrdc.exe") && A_ComputerName = "PUPPET" ; Puppet (Lenovo notebook) only
@@ -304,8 +304,11 @@ MoveActiveWindowToAdjacentDesktop(direction) {
 ;; DISABLED, handled by PowerToys "Always On Top" (hotkey remapped to Win-Alt-t, border 3px,
 ;; see WinSetBorderColor in Incl\WindowManagement.ahk)
 
-;; Win-Alt-s: Toggle window's sticky state (show on all virtual desktops)
-#!s::WinSetSticky(-1)
+;; Win-Alt-p: Toggle window's sticky state (show on all virtual desktops, sway: "pin")
+#!p::WinSetSticky(-1)
+
+;; Win-Alt-g: Toggle maximized (sway: fullscreen)
+#!g::WinToggleMaximize()
 ;; }}} - END: Window States --------------------------------------------------
 
 ;; {{{ - Window Navigation ---------------------------------------------------

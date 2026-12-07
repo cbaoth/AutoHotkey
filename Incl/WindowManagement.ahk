@@ -111,8 +111,24 @@ WinSetSticky(newState := 1, windowID := "A", quiet := false) {
         return false
     }
 }
-;; Win-Alt-s: Toggle window's sticky state (show on all virtual desktops)
-;#!s::WinSetSticky(-1)
+;; Win-Alt-p: Toggle window's sticky state (show on all virtual desktops), bound in AutoHotkey.ahk
+;#!p::WinSetSticky(-1)
+
+;; Toggle maximized for the active window. Only windows with a maximize box are touched, so the
+;; shell (taskbar, start menu, desktop) and most dialogs are left alone.
+WinToggleMaximize(windowID := "A") {
+    static WS_MAXIMIZEBOX := 0x10000
+    if !(hwnd := WinExist(windowID))
+        return
+    try {
+        if !(WinGetStyle(hwnd) & WS_MAXIMIZEBOX)
+            return
+        if (WinGetMinMax(hwnd) = 1)
+            WinRestore(hwnd)
+        else
+            WinMaximize(hwnd)
+    }
+}
 
 ;; Apps/DWM reset the custom border color on focus changes, so re-apply it to
 ;; sticky windows after every window activation (shell hook).

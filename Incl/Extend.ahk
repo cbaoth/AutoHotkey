@@ -14,20 +14,20 @@
 ;  |      | Esc  | WhUp | BrBck| BrFwd| MsUp | PgUp | Home | Up   | End  | Del  | Esc  | Ins  |
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;  |Caps+ |A     |R     |S     |T     |D     |H     |N     |E     |I     |O     |'     |\     |
-;  | EXT  | Alt  | WhDn | Shift| Ctrl | MsDn | PgDn | Left | Down | Right| Back | Menu | BrFav|
+;  | EXT  | Alt  | Super| Shift| Ctrl | MsDn | PgDn | Left | Down | Right| Back | Menu | BrFav|
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;  |      |Z     |X     |C     |V     |B     |K     |M     |,     |.     |/     |Spc   |Entr  |
 ;  |      | Undo | Cut  | Copy | Paste| MBt1 | MBt2 | MBt3 | MsLe | MsRi |      | Enter| PrtSc|
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;
-; The home row modifiers (A/S/T = Alt/Shift/Ctrl) are real modifier presses, so
+; The home row modifiers (A/R/S/T = Alt/Super/Shift/Ctrl) are real modifier presses, so
 ; they chord with the rest of the layer: Ext-T+N = Ctrl-Left, Ext-S+T+N =
-; Ctrl-Shift-Left, Ext-A+4 = Alt-F4, ...
+; Ctrl-Shift-Left, Ext-A+4 = Alt-F4, Ext-R+N = Win-Left, ...
 ;
 ; The Extend key is grabbed by scan code (SC03A), so it works no matter whether
 ; the active Windows layout maps that key to CapsLock or to BackSpace.
 ;
-; The mouse keys (W R G D B K M , .) are only half usable on the linux side and
+; The mouse keys (G D B K M , .) are only half usable on the linux side and
 ; are not really wanted anyway - treat them as the first candidates whenever the
 ; layer needs free keys.
 
@@ -64,6 +64,9 @@ ExtMod(mod, down) {
     }
   } else if (EXT_MODS.Has(mod)) {
     EXT_MODS.Delete(mod)
+    ; Mask the release, otherwise a lone Win tap opens the Start menu
+    if (mod = "LWin")
+      SendInput("{Blind}{vkE8}")
     SendInput("{" mod " up}")
   }
 }
@@ -186,6 +189,8 @@ ExtRelease() {
 ;; {{{ - Home Row Modifiers --------------------------------------------------
 *a::ExtMod("LAlt", true)
 *a up::ExtMod("LAlt", false)
+*r::ExtMod("LWin", true)
+*r up::ExtMod("LWin", false)
 *s::ExtMod("LShift", true)
 *s up::ExtMod("LShift", false)
 *t::ExtMod("LCtrl", true)
@@ -194,7 +199,6 @@ ExtRelease() {
 
 ;; {{{ - Mouse ---------------------------------------------------------------
 *w::ExtSend("{WheelUp}")
-*r::ExtSend("{WheelDown}")
 *g::ExtMouseMove(0, -1)
 *d::ExtMouseMove(0, 1)
 *,::ExtMouseMove(-1, 0)

@@ -3,9 +3,9 @@
 ;; {{{ = General Functions ===================================================
 ;; {{{ - Stay Awake ----------------------------------------------------------
 ;; Toggle timer to keep PC awake (dummy mouse event every 4 min)
-stayAwakeToggle(){
+stayAwakeToggle(autoOffMin := 0){
   static counter := StayAwakeTimer()
-  counter.Toggle
+  counter.Toggle(autoOffMin)
 }
 ; ;; Win-F5: Toggle timer to keep PC awake (dummy mouse event every 4 min)
 ; #F5::stayAwakeToggle()
@@ -18,14 +18,23 @@ class StayAwakeTimer{
     this.isActive := false
     ;this.count := 0
     this.timer := ObjBindMethod(this, "Tick")
+    this.autoOffTimer := ObjBindMethod(this, "AutoOff")
   }
 
-  Toggle() {
+  ;; autoOffMin > 0: switch off again after that many minutes (only when switching on)
+  Toggle(autoOffMin := 0) {
     timer := this.timer
     this.isActive := !this.isActive
     SetTimer(timer, (this.isActive ? 1 : 0))
-    ToolTip("Stay Awake: " . (this.isActive ? "On" : "Off"))
+    SetTimer(this.autoOffTimer, (this.isActive && autoOffMin > 0 ? -autoOffMin * 60000 : 0))
+    ToolTip("Stay Awake: " . (this.isActive ? "On" . (autoOffMin > 0 ? " (" autoOffMin " min)" : "") : "Off"))
     RemoveToolTipDelay(1.5)
+  }
+
+  AutoOff() {
+    if this.isActive {
+      this.Toggle()
+    }
   }
 
   Tick() {

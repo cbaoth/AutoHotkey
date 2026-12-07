@@ -8,7 +8,7 @@ The old `DesktopSwitcher.ahk` / `VirtualDesktop.ahk` (copied from the AHK board 
 (unused, broken or depending on the missing `VirtualDesktopAccessor.dll`, see git history).
 Ideas worth re-implementing without third-party DLLs (work IT):
 
-- Show the target desktop name as tooltip on `Win-q/w`. Names are readable from the registry
+- Show the target desktop name as tooltip on `Win-a/s`. Names are readable from the registry
   (`HKCU\...\Explorer\VirtualDesktops`: `CurrentVirtualDesktop`, `Desktops\{GUID}\Name`), no COM needed.
 - Go to / move window to desktop by number (`Win-1..9`). Needs `IVirtualDesktopManagerInternal`,
   whose IIDs/vtables change between Windows builds, so likely high maintenance.
@@ -17,6 +17,37 @@ Ideas worth re-implementing without third-party DLLs (work IT):
   "Always On Top" does), tracking move/resize/z-order via `SetWinEventHook`.
 - Custom window switcher (all desktops, filter, "move to current desktop" modifier), only if the
   PowerToys Command Palette window search turns out to be insufficient.
+
+### Sway key parity (follow-ups)
+
+Done (see `Incl\Modes.ahk`, `AutoHotkey.ahk`, `Incl\Extend.ahk`): `Win-a/s` desktop prev/next (+Shift: take window along),
+`Win-Alt-p` sticky, `Win-Alt-g` maximize toggle, `Win-x` window mode, `Win-Esc` system mode, `Win-Shift-Space` run mode
+(was `Win-r`), `Ext-r` = Super. Not done yet, taken from `dotfiles/docs/reference/sway-window-management.md` and
+`40-keybindings.conf`:
+
+- All modes (`Win-x`, `Win-Esc`, `Win-Shift-Space`, `Win-/`, `Win-d`) use the overlay (`ModeOverlay` in `Modes.ahk`).
+  Untested so far: system mode `X` `S` `H` `R` `D`, `A` (30 min auto-off). `Win-d` (display) is motoko-only and only
+  does the scale so far (resolution, refresh rate, color depth, presets are listed as TODO in `Display.ahk`).
+- Window mode resize is anchored like sway (edge touching the screen stays, otherwise centered). If that feels wrong
+  for FancyZones layouts, consider choosing the anchor by mouse position (like the `Win-RButton` resize).
+- System mode extras `1-4` / `g` / `t` are only active on `motoko` (`ModeIsMotoko`), `p` everywhere. Revisit when the new work notebook arrives.
+- `Win-Tab` / `Win-Shift-Tab`: cycle all windows of the current desktop (generalize `SwitchWindowsSameApp`). Low priority,
+  native `Win-Tab` / `Alt-Tab` do for now.
+- Window layout keys: first decide between FancyZones (PowerToys) and the Dell tool. Then bind directional focus
+  `Win-Alt-a/w/r/s` and snap/move `Win-Alt-Shift-a/w/r/s`, possibly as aliases of the native `Win-Alt-<arrows>` if those work with the chosen tool.
+- Maximize: only windows with a maximize box are touched (`WinToggleMaximize`). A real "borderless fullscreen" for windowed games
+  (old center + resize idea) is not planned. Do not force sizes on shell windows (Start menu glitches).
+- `Win-1..9` / `Win-Shift-1..9`: go to / move window to desktop by number (see "Virtual desktops").
+- `Win-z` / `Win-Shift-z`: minimize / restore as scratchpad stand-in.
+- `Win-Alt-/`: media play/pause (sway has it, `KeyMap.ahk` has `Win-Alt-Space`), undecided. Native `Win-l` stays as it is
+  (not overridable, no `Win-l` hotkey needed).
+- `Win-F3`: ssh to peer (sway has F1/F2/F3), `Win-Alt-Return`: floating terminal (free), `Win-MButton`: close window.
+- `Win-Alt-x` arrange windows mode, `Win-x g/G` floating geometry save/restore (sway has both).
+- Hyper run-or-raise: `SC056 & w/e/o/...` (the ISO key is dead on purpose, see `KeyMap.ahk`; revisit now that linux has a full Hyper set).
+- `Win-Space` -> PowerToys Command Palette (sway: launcher), taskbar auto-hide toggle (sway `mod+b`).
+- Decide whether `Alt-F4` should stay (sway disabled it to avoid accidental closes).
+- Idea: "mouse control via keyboard" as its own on/off mode, independent of Extend (rarely needed). The Extend mouse keys
+  (`g d b k m , .`, `w` wheel up) are free for reassignment whenever more important keys are needed.
 
 ### Emoji picker
 
