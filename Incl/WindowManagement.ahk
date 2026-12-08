@@ -159,7 +159,9 @@ class StickyBorders {
                     continue
                 }
             }
-            this.hwnds.Delete(hwnd)
+            ; Refresh can re-enter (shell hook + timer interrupt each other during the COM calls above)
+            if this.hwnds.Has(hwnd)
+                this.hwnds.Delete(hwnd)
         }
     }
 
