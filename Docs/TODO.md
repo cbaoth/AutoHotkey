@@ -52,6 +52,10 @@ Done (see `Incl\Modes.ahk`, `AutoHotkey.ahk`, `Incl\Extend.ahk`): `Win-a/s` desk
   layout, so under QWERTY Extend sits on the wrong keys. Switching every Extend hotkey to scan codes (`*SC010::` etc.)
   makes it positional, as keyd will be on linux. Mechanical rewrite, outputs need no change (`^z`, NumPad VKs and
   `{Text}` symbols are layout-independent). Low priority until QWERTY is used more on Windows.
+- `Ext-/`: on linux it is Compose (`Multi_key`), and stays that way (user, 2026-12-08). Here it is not bound, so it
+  types a plain `/`, which is redundant and breaks the "unassigned Extend keys are swallowed" rule. Check whether a
+  Compose key is possible on Windows (e.g. WinCompose, or a small AHK sequence table) and implement and test it in
+  `Incl\Extend.ahk`. If not feasible, swallow the key. Compose is rarely used, so swallowing is an acceptable outcome.
 - AltGr dead-key layer review (both systems, see dotfiles `docs/TODO.md`): list what the Windows Colemak layout puts on
   AltGr / AltGr+Shift, keep what is used (umlauts, ß), re-map the rest to useful symbols (arrows, code/typography).
   DreymaR's Colemak[eD] dead keys as input. Windows note: AltGr is always LCtrl+RAlt (layout flag, not this script),
