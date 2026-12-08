@@ -39,6 +39,21 @@ XButton2::PgUp ; Mouse 5 (usually thumb2) -> Page Up
 ;<^>!+[::SendInput("Ü") ; RightAlt-{
 ;<^>!-::SendInput("ß")  ; RightAlt-Dash
 ;; }}} - END: German Keyboard Position ---------------------------------------
+;; {{{ - Colemak AltGr Umlauts (Unicode) -------------------------------------
+;; Same keys as the Colemak layout's own AltGr umlauts, but sent as Unicode.
+;; Windows turns AltGr into LCtrl+RAlt, so the layout's version is seen as
+;; Ctrl+Alt+key by apps first (VS Code: Ctrl+Alt+S is bound, no ß).
+;; {U+nnnn} does not trigger shortcuts. Off while Extend is held (Extend2).
+#HotIf !WinActive("ahk_exe msrdc.exe") && !GetKeyState("SC03A", "P")
+<^>!q::SendInput("{U+00E4}")              ; AltGr-q       -> ä
+<^>!+q::SendInput("{U+00C4}")             ; AltGr-Shift-q -> Ä
+<^>!;::SendInput("{U+00F6}")              ; AltGr-;       -> ö
+<^>!+;::SendInput("{U+00D6}")             ; AltGr-Shift-; -> Ö
+<^>!y::SendInput("{U+00FC}")              ; AltGr-y       -> ü
+<^>!+y::SendInput("{U+00DC}")             ; AltGr-Shift-y -> Ü
+<^>!s::SendInput("{U+00DF}")              ; AltGr-s       -> ß
+#HotIf !WinActive("ahk_exe msrdc.exe")
+;; }}} - END: Colemak AltGr Umlauts ------------------------------------------
 ;; }}} = END: Umlaute ========================================================
 
 ;; {{{ = Hacker Remapping & Special Keys =====================================

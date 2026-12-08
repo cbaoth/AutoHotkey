@@ -48,6 +48,15 @@ Done (see `Incl\Modes.ahk`, `AutoHotkey.ahk`, `Incl\Extend.ahk`): `Win-a/s` desk
 - Decide whether `Alt-F4` should stay (sway disabled it to avoid accidental closes).
 - Idea: "mouse control via keyboard" as its own on/off mode, independent of Extend (rarely needed). The Extend mouse keys
   were removed (2026-12-08, same on linux); `w g d b k m , .` are swallowed in Extend and free for reassignment.
+- Extend positional under any layout: hotkeys in `Incl\Extend.ahk` use key names, which AHK resolves through the active
+  layout, so under QWERTY Extend sits on the wrong keys. Switching every Extend hotkey to scan codes (`*SC010::` etc.)
+  makes it positional, as keyd will be on linux. Mechanical rewrite, outputs need no change (`^z`, NumPad VKs and
+  `{Text}` symbols are layout-independent). Low priority until QWERTY is used more on Windows.
+- AltGr dead-key layer review (both systems, see dotfiles `docs/TODO.md`): list what the Windows Colemak layout puts on
+  AltGr / AltGr+Shift, keep what is used (umlauts, ß), re-map the rest to useful symbols (arrows, code/typography).
+  DreymaR's Colemak[eD] dead keys as input. Windows note: AltGr is always LCtrl+RAlt (layout flag, not this script),
+  so AltGr shortcuts in apps are Ctrl+Alt shortcuts. A distinct AltGr modifier does not exist on Windows; AltGr
+  hotkeys here can send an unused shortcut instead (e.g. Greenshot, Chrome extensions).
 
 ### Emoji picker
 
