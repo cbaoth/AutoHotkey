@@ -47,7 +47,7 @@ Done (see `Incl\Modes.ahk`, `AutoHotkey.ahk`, `Incl\Extend.ahk`): `Win-a/s` desk
 - `Win-Space` -> PowerToys Command Palette (sway: launcher), taskbar auto-hide toggle (sway `mod+b`).
 - Decide whether `Alt-F4` should stay (sway disabled it to avoid accidental closes).
 - Idea: "mouse control via keyboard" as its own on/off mode, independent of Extend (rarely needed). The Extend mouse keys
-  (`g d b k m , .`, `w` wheel up) are free for reassignment whenever more important keys are needed.
+  were removed (2026-12-08, same on linux); `w g d b k m , .` are swallowed in Extend and free for reassignment.
 
 ### Emoji picker
 

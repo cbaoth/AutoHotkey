@@ -126,13 +126,16 @@ SC056:: {
 ;; }}} = END: Media Keys =====================================================
 
 ;; {{{ = Custom Input ========================================================
-;; Special characters/glyphs (AltGr + [Key])
+;; Special characters/glyphs (AltGr + [Key]). Not while Extend is held: there
+;; AltGr selects Extend2, where , . m are NumPad keys (Extend.ahk).
+#HotIf !WinActive("ahk_exe msrdc.exe") && !GetKeyState("SC03A", "P")
 <^>!.::SendInput("→")                     ; AltGr-.       -> →
 <^>!+.::SendInput("{U+21D2}")             ; AltGr-Shift-. -> ⇒
 <^>!,::SendInput("←")                     ; AltGr-,       -> ←
 <^>!+,::SendInput("{U+21D0}")             ; AltGr-Shift-, -> ⇐
 <^>!m::SendInput("{U+2194}")              ; AltGr-m       -> ↔
 <^>!+m::SendInput("{U+21D4}")             ; AltGr-Shift-m -> ⟺
+#HotIf !WinActive("ahk_exe msrdc.exe")
 ;; }}} = END: Custom Input ===================================================
 
 ;; {{{ = Control Sequences ===================================================

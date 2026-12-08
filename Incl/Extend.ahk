@@ -11,40 +11,59 @@
 ;  |      | F1   | F2   | F3   | F4   | F5   | F6   | F7   | F8   | F9   | F10  | F11  | F12  |
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;  |Tab   |Q     |W     |F     |P     |G     |J     |L     |U     |Y     |;     |[     |]     |
-;  |      | Esc  | WhUp | BrBck| BrFwd| MsUp | PgUp | Home | Up   | End  | Del  | Esc  | Ins  |
+;  |      | Esc  |      | BrBck| BrFwd|      | PgUp | Home | Up   | End  | Del  | Esc  | Ins  |
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;  |Caps+ |A     |R     |S     |T     |D     |H     |N     |E     |I     |O     |'     |\     |
-;  | EXT  | Alt  | Super| Shift| Ctrl | MsDn | PgDn | Left | Down | Right| Back | Menu | BrFav|
+;  | EXT  | Alt  | Super| Shift| Ctrl |      | PgDn | Left | Down | Right| Back | Menu | BrFav|
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;  |      |Z     |X     |C     |V     |B     |K     |M     |,     |.     |/     |Spc   |Entr  |
-;  |      | Undo | Cut  | Copy | Paste| MBt1 | MBt2 | MBt3 | MsLe | MsRi |      | Enter| PrtSc|
+;  |      | Undo | Cut  | Copy | Paste|      |      |      |      |      |      | Enter| PrtSc|
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;
 ; The home row modifiers (A/R/S/T = Alt/Super/Shift/Ctrl) are real modifier presses, so
 ; they chord with the rest of the layer: Ext-T+N = Ctrl-Left, Ext-S+T+N =
 ; Ctrl-Shift-Left, Ext-A+4 = Alt-F4, Ext-R+N = Win-Left, ...
 ;
+; Extend2 (Ext+AltGr held, in either order): DreymaR's NumPad layer, with the
+; nav block moved to the left hand. Keys it does not define fall back to Extend1.
+;
+;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
+;  |`     |1     |2     |3     |4     |5     |6     |7     |8     |9     |0     |-     |=     |
+;  |      |  !   |  @   |  #   |  $   |  %   |  ^   | KP7  | KP8  | KP9  | KP-  | KP*  |  =   |
+;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
+;  |Tab   |Q     |W     |F     |P     |G     |J     |L     |U     |Y     |;     |[     |]     |
+;  |      | Home | Up   | End  | Del  | Esc  | PgUp | KP4  | KP5  | KP6  | KP+  |  (   |  )   |
+;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
+;  |Caps+ |A     |R     |S     |T     |D     |H     |N     |E     |I     |O     |'     |\     |
+;  |AltGr | Left | Down | Right| Back |      | PgDn | KP1  | KP2  | KP3  | KPEnt|  '   |  :   |
+;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
+;  |      |Z     |X     |C     |V     |B     |K     |M     |,     |.     |/     |Spc   |Entr  |
+;  |      | Undo | Cut  | Copy | Paste|      |  ,   | KP0  | KP0  | KP.  | KP/  | Spc  | KPEnt|
+;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
+;
+; Extend2 has no home row modifiers (A/R/S/T are arrows/BackSpace there), so
+; modifiers come from the physical keys: Shift, Win, RCtrl and LAlt pass
+; through (Win+Ext2-S = Win-Right, Shift+Ext2-A = select left). LCtrl cannot:
+; AltGr itself is LCtrl+RAlt, and the two are indistinguishable.
+; KP= has no Windows key code, Ext2-= types a plain "=".
+;
 ; The Extend key is grabbed by scan code (SC03A), so it works no matter whether
 ; the active Windows layout maps that key to CapsLock or to BackSpace.
 ;
-; The mouse keys (G D B K M , .) are only half usable on the linux side and
-; are not really wanted anyway - treat them as the first candidates whenever the
-; layer needs free keys.
+; Keys left blank above are swallowed (no output), the former mouse keys
+; included, so they can be reassigned without retraining. Same on linux.
 
 ;; {{{ = Config ==============================================================
 ;; No tap action: XKB cannot do tap-hold, so the linux side has CapsLock as a
 ;; pure Extend key and BackSpace on Ext-o. Keep both platforms identical.
 global EXT_TAP := ""             ; sent on a short tap of the Extend key ("" = off)
 global EXT_TAP_TIMEOUT := 250    ; ms, longer presses are never treated as a tap
-global EXT_MOUSE_STEP := 20      ; px per mouse move key press
-global EXT_MOUSE_STEP_SLOW := 2  ; px while Ext-S (Shift) is held
 ;; }}} = END: Config =========================================================
 
 ;; {{{ = State & Helpers =====================================================
 global EXT_DOWN_TICK := 0        ; 0 = Extend key not held
 global EXT_USED := false         ; any layer key used during this hold?
 global EXT_MODS := Map()         ; modifiers currently held by the layer
-global EXT_BTNS := Map()         ; mouse buttons currently held by the layer
 
 ;; Send a key sequence, keeping all currently held modifiers ({Blind})
 ExtSend(keys) {
@@ -71,36 +90,35 @@ ExtMod(mod, down) {
   }
 }
 
-;; Press/release a mouse button (hold = drag), ignoring auto-repeat
-ExtClick(btn, down) {
-  global EXT_USED, EXT_BTNS
+;; Extend2: send a key with the physically held modifiers, minus AltGr's
+;; LCtrl+RAlt. {Blind} cannot do this, it only excludes Ctrl/Alt as a whole.
+Ext2Send(keys) {
+  global EXT_USED
   EXT_USED := true
-  if (down) {
-    if (!EXT_BTNS.Has(btn)) {
-      EXT_BTNS[btn] := true
-      Click(btn " down")
-    }
-  } else if (EXT_BTNS.Has(btn)) {
-    EXT_BTNS.Delete(btn)
-    Click(btn " up")
-  }
+  mods := ""
+  if GetKeyState("Shift", "P")
+    mods .= "+"
+  if GetKeyState("LWin", "P") || GetKeyState("RWin", "P")
+    mods .= "#"
+  if GetKeyState("RCtrl", "P")
+    mods .= "^"
+  if GetKeyState("LAlt", "P")
+    mods .= "!"
+  SendInput(mods keys)
 }
 
-ExtMouseMove(dx, dy) {
-  global EXT_USED, EXT_MODS
+;; Extend2: type a character, with all modifiers released
+Ext2Text(chars) {
+  global EXT_USED
   EXT_USED := true
-  step := EXT_MODS.Has("LShift") || GetKeyState("Shift", "P")
-    ? EXT_MOUSE_STEP_SLOW : EXT_MOUSE_STEP
-  MouseMove(dx * step, dy * step, 0, "R")
+  SendInput("{Text}" chars)
 }
 
 ;; Release everything the layer may still hold (on Extend key release)
 ExtRelease() {
-  global EXT_MODS, EXT_BTNS
+  global EXT_MODS
   for mod in EXT_MODS.Clone()
     ExtMod(mod, false)
-  for btn in EXT_BTNS.Clone()
-    ExtClick(btn, false)
 }
 ;; }}} = END: State & Helpers ================================================
 
@@ -121,7 +139,76 @@ ExtRelease() {
   if (!EXT_USED && held <= EXT_TAP_TIMEOUT && EXT_TAP != "")
     SendInput("{Blind}" EXT_TAP)
 }
+
+;; Shift turns CapsLock off (XKB shift:breaks_caps on linux): a CapsLock that
+;; got on by accident is undone by any Shift press, no need to remember Ext-Esc.
+~*LShift::
+~*RShift:: {
+  if GetKeyState("CapsLock", "T")
+    SetCapsLockState("AlwaysOff")
+}
 ;; }}} = END: Extend Key =====================================================
+
+;; {{{ = Extend2 Layer (NumPad) ==============================================
+;; Must come before Extend1: when both #HotIf conditions hold, the variant
+;; defined first wins.
+#HotIf !WinActive("ahk_exe msrdc.exe") && GetKeyState("SC03A", "P") && GetKeyState("RAlt", "P")
+
+*1::Ext2Text("!")
+*2::Ext2Text("@")
+*3::Ext2Text("#")
+*4::Ext2Text("$")
+*5::Ext2Text("%")
+*6::Ext2Text("^")
+*7::Ext2Send("{Numpad7}")
+*8::Ext2Send("{Numpad8}")
+*9::Ext2Send("{Numpad9}")
+*0::Ext2Send("{NumpadSub}")
+*-::Ext2Send("{NumpadMult}")
+*=::Ext2Text("=")
+
+*q::Ext2Send("{Home}")
+*w::Ext2Send("{Up}")
+*f::Ext2Send("{End}")
+*p::Ext2Send("{Delete}")
+*g::Ext2Send("{Esc}")
+*j::Ext2Send("{PgUp}")
+*l::Ext2Send("{Numpad4}")
+*u::Ext2Send("{Numpad5}")
+*y::Ext2Send("{Numpad6}")
+*;::Ext2Send("{NumpadAdd}")
+*[::Ext2Text("(")
+*]::Ext2Text(")")
+
+*a::Ext2Send("{Left}")
+*r::Ext2Send("{Down}")
+*s::Ext2Send("{Right}")
+*t::Ext2Send("{BackSpace}")
+*h::Ext2Send("{PgDn}")
+*n::Ext2Send("{Numpad1}")
+*e::Ext2Send("{Numpad2}")
+*i::Ext2Send("{Numpad3}")
+*o::Ext2Send("{NumpadEnter}")
+*'::Ext2Text("'")
+*\::Ext2Text(":")
+
+*z::Ext2Send("^z")
+*x::Ext2Send("^x")
+*c::Ext2Send("^c")
+*v::Ext2Send("^v")
+*k::Ext2Text(",")
+*m::Ext2Send("{Numpad0}")
+*,::Ext2Send("{Numpad0}")
+*.::Ext2Send("{NumpadDot}")
+*/::Ext2Send("{NumpadDiv}")
+
+*Space::Ext2Send("{Space}")
+*Enter::Ext2Send("{NumpadEnter}")
+
+*d::
+*b:: { ; unassigned: swallow the key
+}
+;; }}} = END: Extend2 Layer ==================================================
 
 ;; {{{ = Extend Layer ========================================================
 #HotIf !WinActive("ahk_exe msrdc.exe") && GetKeyState("SC03A", "P")
@@ -197,19 +284,19 @@ ExtRelease() {
 *t up::ExtMod("LCtrl", false)
 ;; }}} - END: Home Row Modifiers ---------------------------------------------
 
-;; {{{ - Mouse ---------------------------------------------------------------
-*w::ExtSend("{WheelUp}")
-*g::ExtMouseMove(0, -1)
-*d::ExtMouseMove(0, 1)
-*,::ExtMouseMove(-1, 0)
-*.::ExtMouseMove(1, 0)
-*b::ExtClick("Left", true)
-*b up::ExtClick("Left", false)
-*k::ExtClick("Right", true)
-*k up::ExtClick("Right", false)
-*m::ExtClick("Middle", true)
-*m up::ExtClick("Middle", false)
-;; }}} - END: Mouse ----------------------------------------------------------
+;; {{{ - Unassigned ----------------------------------------------------------
+;; Former mouse keys, free for reassignment. Swallowed so Extend never types
+;; a letter (same on linux).
+*w::
+*g::
+*d::
+*b::
+*k::
+*m::
+*,::
+*.:: { ; unassigned: swallow the key
+}
+;; }}} - END: Unassigned -----------------------------------------------------
 
 #HotIf !WinActive("ahk_exe msrdc.exe")
 ;; }}} = END: Extend Layer ===================================================

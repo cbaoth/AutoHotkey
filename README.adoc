@@ -77,6 +77,8 @@ Keybiding excerpts _(some disabled in my current setup)_:
 |{icon-ok}|`Win-x, Win-c`|Close current window|Same as Alt-F4
 |{icon-ok}|`Win-x, Win-k`|Kill current window (process)|Easily kill app if not responding
 |{icon-ok}|`CapsLock` _(hold)_|Extend layer|Navigation, editing and home-row modifiers from the home position, see link:Incl/Extend.ahk[]. Mirrors the XKB/sway setup in my dotfiles.
+|{icon-ok}|`CapsLock+AltGr` _(hold)_|Extend2 (NumPad)|NumPad on the right hand (`7 8 9 / l u y / n e i / m`), nav block on the left (`w a r s` arrows), see link:Incl/Extend.ahk[]. For NumPad shortcuts (Explorer tree `Num+ - *`, Blender) without a NumPad.
+|{icon-ok}|`Shift`|CapsLock off|Any Shift press turns an accidentally enabled CapsLock off _(XKB `shift:breaks_caps` on linux)_; CapsLock itself is `Extend-Esc`.
 |{icon-x}|`SC056` _(DE: `<>&#124;`)_|_(dead)_|Hyper on linux, but Windows has no Hyper - left unmapped on purpose so no muscle memory builds up around a key that behaves differently per platform.
 |{icon-x}|`[ ]`|`( )`|Classic lisp hacker / emacs mapping, but also practical in daily life, since `( )` is more commonly used than `[ ]` even though dedicated keys exist for the latter.
 |{icon-ok}|`AltGr-n/e`|`( )`|Home-row access to brackets _(`j/k` on US layout)_.
