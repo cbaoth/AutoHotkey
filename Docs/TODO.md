@@ -53,7 +53,8 @@ Done (see `Incl\Modes.ahk`, `AutoHotkey.ahk`, `Incl\Extend.ahk`): `Win-a/s` desk
   makes it positional, as keyd will be on linux. Mechanical rewrite, outputs need no change (`^z`, NumPad VKs and
   `{Text}` symbols are layout-independent). Low priority until QWERTY is used more on Windows.
 - AltGr dead-key layer review (both systems, see dotfiles `docs/TODO.md`): list what the Windows Colemak layout puts on
-  AltGr / AltGr+Shift, keep what is used (umlauts, ß), re-map the rest to useful symbols (arrows, code/typography).
+  AltGr / AltGr+Shift, keep what is used (umlauts, ß), re-map the rest to useful symbols (code/typography; arrows are
+  Compose sequences on Ext-/ now).
   DreymaR's Colemak[eD] dead keys as input. Windows note: AltGr is always LCtrl+RAlt (layout flag, not this script),
   so AltGr shortcuts in apps are Ctrl+Alt shortcuts. A distinct AltGr modifier does not exist on Windows; AltGr
   hotkeys here can send an unused shortcut instead (e.g. Greenshot, Chrome extensions).
