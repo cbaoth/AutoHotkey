@@ -17,7 +17,7 @@
 ;  | EXT  | Alt  | Super| Shift| Ctrl |      | PgDn | Left | Down | Right| Back | Menu | BrFav|
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;  |      |Z     |X     |C     |V     |B     |K     |M     |,     |.     |/     |Spc   |Entr  |
-;  |      | Undo | Cut  | Copy | Paste|      |      |      |      |      |      | Enter| PrtSc|
+;  |      | Undo | Cut  | Copy | Paste|      |      |      |      |      |Compse| Enter| PrtSc|
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+
 ;
 ; The home row modifiers (A/R/S/T = Alt/Super/Shift/Ctrl) are real modifier presses, so
@@ -52,12 +52,40 @@
 ;
 ; Keys left blank above are swallowed (no output), the former mouse keys
 ; included, so they can be reassigned without retraining. Same on linux.
+;
+; Ext-/ is Compose, as Multi_key on linux: release Extend, then type a
+; sequence from the stock X11 table, e.g. - > = →, " a = ä, - - - = —.
+; Only the subset in EXT_COMPOSE below; anything else aborts silently, as
+; does Esc or a 5 s pause.
 
 ;; {{{ = Config ==============================================================
 ;; No tap action: XKB cannot do tap-hold, so the linux side has CapsLock as a
 ;; pure Extend key and BackSpace on Ext-o. Keep both platforms identical.
 global EXT_TAP := ""             ; sent on a short tap of the Extend key ("" = off)
 global EXT_TAP_TIMEOUT := 250    ; ms, longer presses are never treated as a tap
+
+;; Compose sequences (Ext-/), copied from the X11 en_US.UTF-8 Compose table
+;; (libx11 nls/en_US.UTF-8/Compose.pre) so linux muscle memory carries over.
+;; Case-sensitive. Must stay prefix-free, as in X11: no sequence may be the
+;; start of a longer one ("--" is only a prefix of "--." and "---").
+global EXT_COMPOSE := Map(
+  "->", "→", "<-", "←", "=>", "⇒", "=<", "⇐",
+  "..", "…", "--.", "–", "---", "—", ".-", "·",
+  "/=", "≠", "=/", "≠", "<=", "≤", ">=", "≥",
+  "xx", "×", ":-", "÷", "-:", "÷", "+-", "±", "-+", "±",
+  "oo", "°", "12", "½", "^2", "²", "^3", "³", "mu", "µ",
+  "C=", "€", "=C", "€", "c=", "€", "=c", "€",
+  "oc", "©", "OC", "©", "or", "®", "OR", "®", "tm", "™", "TM", "™",
+  "so", "§", "os", "§",
+  "<<", "«", ">>", "»",
+  ',"', "„", '<"', "“", '>"', "”", ",'", "‚", "<'", "‘", ">'", "’",
+  "ss", "ß",
+  '"a', "ä", 'a"', "ä", '"o', "ö", 'o"', "ö", '"u', "ü", 'u"', "ü",
+  '"A', "Ä", 'A"', "Ä", '"O', "Ö", 'O"', "Ö", '"U', "Ü", 'U"', "Ü",
+  "'e", "é", "e'", "é", "``e", "è", "e``", "è", "^e", "ê", "e^", "ê",
+  "'a", "á", "a'", "á", "``a", "à", "a``", "à",
+  ",c", "ç", "c,", "ç", "~n", "ñ", "n~", "ñ"
+)
 ;; }}} = END: Config =========================================================
 
 ;; {{{ = State & Helpers =====================================================
@@ -119,6 +147,39 @@ ExtRelease() {
   global EXT_MODS
   for mod in EXT_MODS.Clone()
     ExtMod(mod, false)
+}
+
+;; Compose (Ext-/): read a sequence from EXT_COMPOSE, type its character.
+;; Sent as {U+nnnn}, so characters that sit on AltGr in the layout (ß) do not
+;; arrive as Ctrl+Alt shortcuts.
+ExtCompose() {
+  global EXT_USED, EXT_COMPOSE
+  EXT_USED := true
+  seq := ""
+  loop {
+    ToolTip("Compose: " seq)
+    ih := InputHook("L1 T5", "{Esc}")
+    ih.Start(), ih.Wait()
+    if (ih.EndReason != "Max")
+      break
+    seq .= ih.Input
+    if EXT_COMPOSE.Has(seq) {
+      ToolTip()
+      SendInput(Format("{U+{:04X}}", Ord(EXT_COMPOSE[seq])))
+      return
+    }
+    if !ExtComposeIsPrefix(seq)
+      break
+  }
+  ToolTip()
+}
+
+ExtComposeIsPrefix(seq) {
+  global EXT_COMPOSE
+  for key in EXT_COMPOSE
+    if (StrLen(key) > StrLen(seq) && SubStr(key, 1, StrLen(seq)) == seq)
+      return true
+  return false
 }
 ;; }}} = END: State & Helpers ================================================
 
@@ -263,6 +324,7 @@ ExtRelease() {
 *o::ExtSend("{BackSpace}")
 *'::ExtSend("{AppsKey}")
 *\::ExtSend("{Browser_Favorites}")
+*/::ExtCompose()
 
 *z::ExtSend("^z")
 *x::ExtSend("^x")
