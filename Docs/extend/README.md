@@ -119,8 +119,10 @@ The full list (with all variants) is `EXT_COMPOSE` in
 The SVGs are generated with
 [keymap-drawer](https://github.com/caksoylar/keymap-drawer) from
 [keymap.yaml](keymap.yaml) (layers, colors) and
-[physical-layout.json](physical-layout.json) (ISO board with F-row). After
-changing `Extend.ahk`, update `keymap.yaml` and re-render from this folder:
+[physical-layout.json](physical-layout.json) (ISO board; `LAYOUT` with F-row,
+`LAYOUT_60` without). The Colemak base diagram in the main README comes from
+[../images/colemak.yaml](../images/colemak.yaml) the same way. After changing
+`Extend.ahk`, update `keymap.yaml` and re-render from this folder:
 
 ``` powershell
 # Windows, one-time venv
@@ -131,6 +133,8 @@ $env:PYTHONIOENCODING = 'utf-8'
 foreach ($l in 'Extend1', 'Extend2') {
   & $env:TEMP\kd-venv\Scripts\keymap draw keymap.yaml -s $l -o "$($l.ToLower()).svg"
 }
+# Colemak base diagram
+& $env:TEMP\kd-venv\Scripts\keymap draw ..\images\colemak.yaml -o ..\images\colemak-layout.svg
 ```
 
 ``` shell
@@ -138,4 +142,5 @@ foreach ($l in 'Extend1', 'Extend2') {
 for l in Extend1 Extend2; do
   uvx --from keymap-drawer keymap draw keymap.yaml -s "$l" -o "${l,,}.svg"
 done
+uvx --from keymap-drawer keymap draw ../images/colemak.yaml -o ../images/colemak-layout.svg
 ```

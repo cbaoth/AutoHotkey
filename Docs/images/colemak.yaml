@@ -1,0 +1,48 @@
+# Colemak base layout (Windows Colemak, as used with these scripts) for
+# keymap-drawer. Render: see Docs/extend/README.md (section "Diagrams").
+#
+# Big legend = key, top = Shift, bottom-right = AltGr (only the characters
+# in use: German umlauts and ß, plus á é). CapsLock is the Extend key
+# (Incl/Extend.ahk), the ISO key is dead on purpose (Incl/KeyMap.ahk).
+
+layout: {qmk_info_json: ../extend/physical-layout.json, layout_name: LAYOUT_60}
+
+layers:
+  Colemak:
+    # ` 1-0 - = Bksp
+    - {t: '`', s: '~'}
+    - [{t: '1', s: '!'}, {t: '2', s: '@'}, {t: '3', s: '#'}, {t: '4', s: $}, {t: '5', s: '%'}, {t: '6', s: ^}]
+    - [{t: '7', s: '&'}, {t: '8', s: '*'}, {t: '9', s: (}, {t: '0', s: )}, {t: '-', s: _}, {t: '=', s: +}]
+    - {t: Bksp, type: spec}
+    # Tab Q W F P G J L U Y ; [ ] Enter
+    - {t: Tab, type: spec}
+    - [{t: Q, br: ä}, W, F, P, G, J, L, U, {t: Y, br: ü}]
+    - [{t: ;, s: ':', br: ö}, {t: '[', s: '{'}, {t: ']', s: '}'}]
+    - {t: Enter, type: spec}
+    # Caps A R S T D H N E I O ' \
+    - {t: Extend, type: cmd}
+    - [{t: A, br: á}, R, {t: S, br: ß}, T, D, H, N, {t: E, br: é}, I, O]
+    - [{t: "'", s: '"'}, {t: '\', s: '|'}]
+    # Shift ISO Z X C V B K M , . / Shift
+    - [{t: Shift, type: spec}, {tl: ISO, type: noop}]
+    - [Z, X, C, V, B, K, M, {t: ',', s: <}, {t: ., s: '>'}, {t: /, s: '?'}]
+    - {t: Shift, type: spec}
+    # Ctrl Win Alt Space AltGr Win Menu Ctrl
+    - [{t: Ctrl, type: spec}, {t: Win, type: spec}, {t: Alt, type: spec}]
+    - ''
+    - [{t: AltGr, type: spec}, {t: Win, type: spec}, {t: Menu, type: spec}, {t: Ctrl, type: spec}]
+
+draw_config:
+  dark_mode: auto
+  key_h: 60
+  draw_key_sides: true
+  svg_extra_style: |
+    rect.spec   { fill: #d8d8d8; }
+    rect.cmd    { fill: #c4c0e8; }
+    rect.noop   { fill: #8a8a8a; }
+    text.br     { font-size: 13px; }
+    @media (prefers-color-scheme: dark) {
+      rect.spec   { fill: #262a30; }
+      rect.cmd    { fill: #5f5a8f; }
+      rect.noop   { fill: #2a2a2a; }
+    }

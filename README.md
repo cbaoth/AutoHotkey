@@ -48,9 +48,10 @@ Mirrors the keyd setup in my dotfiles (Linux/sway).
 
 **Source: [KeyMap.ahk](Incl/KeyMap.ahk)**
 
-Some basic key(re-)maps. Note that my default keyboard layout is [Colemak](https://colemak.com):
+Some basic key(re-)maps. Note that my default keyboard layout is [Colemak](https://colemak.com)
+(small bottom-right legends: the AltGr characters in use, CapsLock is the Extend key):
 
-![Colemak layout](Docs/images/colemak-layout.png)
+![Colemak layout](Docs/images/colemak-layout.svg)
 
 Keybiding excerpts _(some disabled in my current setup)_:
 
