@@ -1,6 +1,8 @@
 ; Extend.ahk: DreymaR-style "Extend" layer, CapsLock held = layer modifier
 ;
 ; Reference: https://dreymar.colemak.org/layers-extend.html (Extend1, positional)
+; Docs and diagrams: Docs/extend/README.md (update Docs/extend/keymap.yaml
+; and re-render the SVGs when changing the layers).
 ; Letters below are COLEMAK letters, i.e. what the key types on this system.
 ;
 ;  +------+------+------+------+------+------+------+------+------+------+------+------+------+

@@ -30,6 +30,20 @@ All AHK scripts listed below are included _(referenced)_ in this core script. In
 | ✅ | `Win-F9` | Move Window | Move active window to 100x100 of second screen. |
 | ✅ | `Win-LeftAlt-F9` | Move Window | Move active window negative by window decoration _(center window content, e.g. hide decoration for game in windowed mode)._ |
 
+## Extend.ahk
+
+**Source: [Extend.ahk](Incl/Extend.ahk), docs: [Docs/extend](Docs/extend/README.md)**
+
+DreymaR's [Extend](https://dreymar.colemak.org/layers-extend.html) layer:
+hold **CapsLock** for navigation, editing and home-row modifiers
+(`A R S T` = Alt Win Shift Ctrl) without leaving the home position; hold
+**CapsLock + AltGr** for a NumPad (Extend2). `Extend-/` is a Compose key
+(X11 sequences, e.g. `- >` → `→`). The CapsLock key never toggles CapsLock
+itself (`Extend-Esc` does), and Shift turns an accidental CapsLock off.
+Mirrors the keyd setup in my dotfiles (Linux/sway).
+
+![Extend1](Docs/extend/extend1.svg)
+
 ## KeyMap.ahk
 
 **Source: [KeyMap.ahk](Incl/KeyMap.ahk)**
@@ -52,10 +66,6 @@ Keybiding excerpts _(some disabled in my current setup)_:
 | ✅ | `Win-Alt-=` _(+)_ | `MediaKey: Raise Volume` | _See above ..._ |
 | ✅ | `Win-x, Win-c` | Close current window | Same as Alt-F4 |
 | ✅ | `Win-x, Win-k` | Kill current window (process) | Easily kill app if not responding |
-| ✅ | `CapsLock` _(hold)_ | Extend layer | Navigation, editing and home-row modifiers from the home position, see [Extend.ahk](Incl/Extend.ahk). Mirrors the XKB/sway setup in my dotfiles. |
-| ✅ | `CapsLock+AltGr` _(hold)_ | Extend2 (NumPad) | NumPad on the right hand (`7 8 9 / l u y / n e i / m`), nav block on the left (`w a r s` arrows), see [Extend.ahk](Incl/Extend.ahk). For NumPad shortcuts (Explorer tree `Num+ - *`, Blender) without a NumPad. |
-| ✅ | `Shift` | CapsLock off | Any Shift press turns an accidentally enabled CapsLock off _(XKB `shift:breaks_caps` on linux)_; CapsLock itself is `Extend-Esc`. |
-| ✅ | `Extend-/` | Compose | Then a sequence from the X11 Compose table, e.g. `- >` → `→`, `" a` → `ä`, `- - -` → `—` _(subset, see [Extend.ahk](Incl/Extend.ahk); `Multi_key` on linux)_. |
 | ❌ | `SC056` _(DE: `<>\|`)_ | _(dead)_ | Hyper on linux, but Windows has no Hyper - left unmapped on purpose so no muscle memory builds up around a key that behaves differently per platform. |
 | ❌ | `[ ]` | `( )` | Classic lisp hacker / emacs mapping, but also practical in daily life, since `( )` is more commonly used than `[ ]` even though dedicated keys exist for the latter. |
 | ✅ | `AltGr-n/e` | `( )` | Home-row access to brackets _(`j/k` on US layout)_. |

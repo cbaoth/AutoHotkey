@@ -1,0 +1,101 @@
+# Extend layer (AutoHotkey, Incl/Extend.ahk) for keymap-drawer.
+# Render: see Docs/extend/README.md (section "Diagrams").
+#
+# Key order follows physical-layout.json row by row. Big legend = what the
+# key does; small top-left legend = the Colemak letter on that key.
+# Types (colors, see draw_config): held (layer keys held down), mod, nav,
+# edit, media, num, sym, cmd, noop (swallowed), trans (passes through).
+
+layout: {qmk_info_json: physical-layout.json}
+
+layers:
+  Extend1:
+    # Esc, F1-F12
+    - {t: CapsLock, type: cmd}
+    - [{t: Play, type: media}, {t: Prev, type: media}, {t: Next, type: media}, {t: Stop, type: media}]
+    - [{t: Mute, type: media}, {t: Vol−, type: media}, {t: Vol+, type: media}, {t: Media, type: media}]
+    - [{t: Web Home, type: media}, {t: Search, type: media}, {t: My PC, type: media}, {t: Calc, type: media}]
+    # ` 1-0 - = Bksp
+    - {tl: '`', type: noop}
+    - [{t: F1, tl: '1'}, {t: F2, tl: '2'}, {t: F3, tl: '3'}, {t: F4, tl: '4'}, {t: F5, tl: '5'}, {t: F6, tl: '6'}]
+    - [{t: F7, tl: '7'}, {t: F8, tl: '8'}, {t: F9, tl: '9'}, {t: F10, tl: '0'}, {t: F11, tl: '-'}, {t: F12, tl: '='}]
+    - {t: Bksp, type: trans}
+    # Tab Q W F P G | J L U Y ; [ ] Enter
+    - {t: Tab, type: trans}
+    - [{t: Esc, tl: Q, type: cmd}, {tl: W, type: noop}, {t: Back, tl: F, type: cmd}, {t: Fwd, tl: P, type: cmd}, {tl: G, type: noop}]
+    - [{t: PgUp, tl: J, type: nav}, {t: Home, tl: L, type: nav}, {t: ↑, tl: U, type: nav}, {t: End, tl: Y, type: nav}]
+    - [{t: Del, tl: ';', type: edit}, {t: Esc, tl: '[', type: cmd}, {t: Ins, tl: ']', type: edit}]
+    - {t: PrtSc, type: cmd}
+    # Caps A R S T D | H N E I O ' \
+    - {t: Extend, type: held}
+    - [{t: Alt, tl: A, type: mod}, {t: Win, tl: R, type: mod}, {t: Shift, tl: S, type: mod}, {t: Ctrl, tl: T, type: mod}, {tl: D, type: noop}]
+    - [{t: PgDn, tl: H, type: nav}, {t: ←, tl: N, type: nav}, {t: ↓, tl: E, type: nav}, {t: →, tl: I, type: nav}]
+    - [{t: Bksp, tl: O, type: edit}, {t: Menu, tl: "'", type: cmd}, {t: Fav, tl: '\', type: cmd}]
+    # Shift ISO Z X C V B | K M , . / Shift
+    - [{t: Shift, type: trans}, {tl: ISO, type: noop}]
+    - [{t: Undo, tl: Z, type: edit}, {t: Cut, tl: X, type: edit}, {t: Copy, tl: C, type: edit}, {t: Paste, tl: V, type: edit}, {tl: B, type: noop}]
+    - [{tl: K, type: noop}, {tl: M, type: noop}, {tl: ',', type: noop}, {tl: ., type: noop}, {t: Compose, tl: /, type: cmd}]
+    - {t: Shift, type: trans}
+    # Ctrl Win Alt Space AltGr Win Menu Ctrl
+    - [{t: Ctrl, type: trans}, {t: Win, type: trans}, {t: Alt, type: trans}]
+    - {t: Enter, tl: Space, type: edit}
+    - {t: Extend2, tl: AltGr, type: cmd}
+    - [{t: Win, type: trans}, {t: Menu, type: trans}, {t: Ctrl, type: trans}]
+
+  Extend2:
+    # Esc, F1-F12 (fall through to Extend1)
+    - {t: CapsLock, type: cmd}
+    - [{t: Play, type: trans}, {t: Prev, type: trans}, {t: Next, type: trans}, {t: Stop, type: trans}]
+    - [{t: Mute, type: trans}, {t: Vol−, type: trans}, {t: Vol+, type: trans}, {t: Media, type: trans}]
+    - [{t: Web Home, type: trans}, {t: Search, type: trans}, {t: My PC, type: trans}, {t: Calc, type: trans}]
+    # ` 1-0 - = Bksp
+    - {tl: '`', type: noop}
+    - [{t: '!', tl: '1', type: sym}, {t: '@', tl: '2', type: sym}, {t: '#', tl: '3', type: sym}, {t: $, tl: '4', type: sym}, {t: '%', tl: '5', type: sym}, {t: ^, tl: '6', type: sym}]
+    - [{t: '7', tl: '7', type: num}, {t: '8', tl: '8', type: num}, {t: '9', tl: '9', type: num}, {t: −, tl: '0', type: num}, {t: '*', tl: '-', type: num}, {t: '=', tl: '=', type: sym}]
+    - {t: Bksp, type: trans}
+    # Tab Q W F P G | J L U Y ; [ ] Enter
+    - {t: Tab, type: trans}
+    - [{t: Home, tl: Q, type: nav}, {t: ↑, tl: W, type: nav}, {t: End, tl: F, type: nav}, {t: Del, tl: P, type: edit}, {t: Esc, tl: G, type: cmd}]
+    - [{t: PgUp, tl: J, type: nav}, {t: '4', tl: L, type: num}, {t: '5', tl: U, type: num}, {t: '6', tl: Y, type: num}]
+    - [{t: +, tl: ';', type: num}, {t: (, tl: '[', type: sym}, {t: ), tl: ']', type: sym}]
+    - {t: Enter, type: num}
+    # Caps A R S T D | H N E I O ' \
+    - {t: Extend, type: held}
+    - [{t: ←, tl: A, type: nav}, {t: ↓, tl: R, type: nav}, {t: →, tl: S, type: nav}, {t: Bksp, tl: T, type: edit}, {tl: D, type: noop}]
+    - [{t: PgDn, tl: H, type: nav}, {t: '1', tl: N, type: num}, {t: '2', tl: E, type: num}, {t: '3', tl: I, type: num}]
+    - [{t: Enter, tl: O, type: num}, {t: "'", tl: "'", type: sym}, {t: ':', tl: '\', type: sym}]
+    # Shift ISO Z X C V B | K M , . / Shift
+    - [{t: Shift, type: trans}, {tl: ISO, type: noop}]
+    - [{t: Undo, tl: Z, type: edit}, {t: Cut, tl: X, type: edit}, {t: Copy, tl: C, type: edit}, {t: Paste, tl: V, type: edit}, {tl: B, type: noop}]
+    - [{t: ',', tl: K, type: sym}, {t: '0', tl: M, type: num}, {t: '0', tl: ',', type: num}, {t: ., tl: ., type: num}, {t: /, tl: /, type: num}]
+    - {t: Shift, type: trans}
+    # Ctrl Win Alt Space AltGr Win Menu Ctrl
+    - [{t: Ctrl, type: trans}, {t: Win, type: trans}, {t: Alt, type: trans}]
+    - {t: Space, tl: Space, type: sym}
+    - {t: AltGr, type: held}
+    - [{t: Win, type: trans}, {t: Menu, type: trans}, {t: Ctrl, type: trans}]
+
+draw_config:
+  dark_mode: auto
+  key_h: 60
+  n_columns: 1
+  draw_key_sides: true
+  svg_extra_style: |
+    rect.mod    { fill: #f6c177; }
+    rect.nav    { fill: #9ccfa0; }
+    rect.edit   { fill: #ebbcba; }
+    rect.cmd    { fill: #c4c0e8; }
+    rect.media  { fill: #d0d0d0; }
+    rect.num    { fill: #b4a7e8; }
+    rect.sym    { fill: #e0c89f; }
+    rect.noop   { fill: #8a8a8a; }
+    @media (prefers-color-scheme: dark) {
+      rect.mod    { fill: #a07a3a; }
+      rect.nav    { fill: #4f7f53; }
+      rect.edit   { fill: #8a5a58; }
+      rect.cmd    { fill: #5f5a8f; }
+      rect.media  { fill: #5a5a5a; }
+      rect.num    { fill: #6a5aa8; }
+      rect.sym    { fill: #8a7350; }
+      rect.noop   { fill: #2a2a2a; }
+    }

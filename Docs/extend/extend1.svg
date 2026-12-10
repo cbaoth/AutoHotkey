@@ -1,0 +1,581 @@
+<svg width="930" height="487" viewBox="0 0 930 487" class="keymap" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>/* inherit to force styles through use tags */
+svg path {
+    fill: inherit;
+}
+
+/* font and background color specifications */
+svg.keymap {
+    font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace;
+    font-size: 14px;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    fill: #24292e;
+}
+
+/* default key styling */
+rect.key {
+    fill: #f6f8fa;
+}
+
+rect.key, rect.combo {
+    stroke: #c9cccf;
+    stroke-width: 1;
+}
+
+/* default key side styling, only used is draw_key_sides is set */
+rect.side {
+    filter: brightness(90%);
+}
+
+/* color accent for combo boxes */
+rect.combo, rect.combo-separate {
+    fill: #cdf;
+}
+
+/* color accent for held keys */
+rect.held, rect.combo.held {
+    fill: #fdd;
+}
+
+/* color accent for ghost (optional) keys */
+rect.ghost, rect.combo.ghost {
+    stroke-dasharray: 4, 4;
+    stroke-width: 2;
+}
+
+text {
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+
+/* styling for layer labels */
+text.label {
+    font-weight: bold;
+    text-anchor: start;
+    stroke: white;
+    stroke-width: 4;
+    paint-order: stroke;
+}
+
+/* styling for optional footer */
+text.footer {
+    text-anchor: end;
+    dominant-baseline: auto;
+    stroke: white;
+    stroke-width: 4;
+    paint-order: stroke;
+}
+
+/* styling for combo tap, and key non-tap label text */
+text.combo, text.hold, text.shifted, text.left, text.right, text.tl, text.tr, text.bl, text.br {
+    font-size: 11px;
+}
+
+text.hold, text.bl, text.br {
+    text-anchor: middle;
+    dominant-baseline: auto;
+}
+
+text.shifted, text.tl, text.tr {
+    text-anchor: middle;
+    dominant-baseline: hanging;
+}
+
+text.left, text.tl, text.bl {
+    text-anchor: start;
+}
+
+text.right, text.tr, text.br {
+    text-anchor: end;
+}
+
+text.layer-activator {
+    text-decoration: underline;
+}
+
+/* styling for hold/shifted label text in combo box */
+text.combo.hold, text.combo.shifted, text.combo.left, text.combo.right {
+    font-size: 8px;
+}
+
+/* lighter symbol for transparent keys */
+text.trans {
+    fill: #7b7e81;
+}
+
+/* styling for combo dendrons */
+path.combo {
+    stroke-width: 1;
+    stroke: gray;
+    fill: none;
+}
+
+/* Start Tabler Icons Cleanup */
+/* cannot use height/width with glyphs */
+.icon-tabler > path {
+    fill: inherit;
+    stroke: inherit;
+    stroke-width: 2;
+}
+/* hide tabler's default box */
+.icon-tabler > path[stroke="none"][fill="none"] {
+    visibility: hidden;
+}
+/* End Tabler Icons Cleanup */
+
+@media (prefers-color-scheme: dark) {
+svg.keymap { fill: #d1d6db; }
+rect.key { fill: #3f4750; }
+rect.key, rect.combo { stroke: #60666c; }
+rect.combo, rect.combo-separate { fill: #1f3d7a; }
+rect.held, rect.combo.held { fill: #854747; }
+text.label, text.footer { stroke: black; }
+text.trans { fill: #7e8184; }
+path.combo { stroke: #7f7f7f; }
+
+}
+rect.mod    { fill: #f6c177; }
+rect.nav    { fill: #9ccfa0; }
+rect.edit   { fill: #ebbcba; }
+rect.cmd    { fill: #c4c0e8; }
+rect.media  { fill: #d0d0d0; }
+rect.num    { fill: #b4a7e8; }
+rect.sym    { fill: #e0c89f; }
+rect.noop   { fill: #8a8a8a; }
+@media (prefers-color-scheme: dark) {
+  rect.mod    { fill: #a07a3a; }
+  rect.nav    { fill: #4f7f53; }
+  rect.edit   { fill: #8a5a58; }
+  rect.cmd    { fill: #5f5a8f; }
+  rect.media  { fill: #5a5a5a; }
+  rect.num    { fill: #6a5aa8; }
+  rect.sym    { fill: #8a7350; }
+  rect.noop   { fill: #2a2a2a; }
+}
+</style>
+<g transform="translate(30, 0)" class="layer-Extend1">
+<text x="0" y="28" class="label" id="Extend1">Extend1:</text>
+<g transform="translate(0, 56)">
+<g transform="translate(30, 30)" class="key cmd keypos-0">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap"><tspan style="font-size: 88%">CapsLock</tspan></text>
+</g>
+<g transform="translate(120, 30)" class="key media keypos-1">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Play</text>
+</g>
+<g transform="translate(180, 30)" class="key media keypos-2">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Prev</text>
+</g>
+<g transform="translate(240, 30)" class="key media keypos-3">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Next</text>
+</g>
+<g transform="translate(300, 30)" class="key media keypos-4">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Stop</text>
+</g>
+<g transform="translate(375, 30)" class="key media keypos-5">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Mute</text>
+</g>
+<g transform="translate(435, 30)" class="key media keypos-6">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Vol−</text>
+</g>
+<g transform="translate(495, 30)" class="key media keypos-7">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Vol+</text>
+</g>
+<g transform="translate(555, 30)" class="key media keypos-8">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Media</text>
+</g>
+<g transform="translate(630, 30)" class="key media keypos-9">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">
+<tspan x="0" dy="-0.6em">Web</tspan><tspan x="0" dy="1.2em">Home</tspan>
+</text>
+</g>
+<g transform="translate(690, 30)" class="key media keypos-10">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Search</text>
+</g>
+<g transform="translate(750, 30)" class="key media keypos-11">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">
+<tspan x="0" dy="-0.6em">My</tspan><tspan x="0" dy="1.2em">PC</tspan>
+</text>
+</g>
+<g transform="translate(810, 30)" class="key media keypos-12">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key media side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key media"/>
+<text x="0" y="-4" class="key media tap">Calc</text>
+</g>
+<g transform="translate(30, 105)" class="key noop keypos-13">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">`</text>
+</g>
+<g transform="translate(90, 105)" class="key keypos-14">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F1</text>
+<text x="-26" y="-26" class="key tl">1</text>
+</g>
+<g transform="translate(150, 105)" class="key keypos-15">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F2</text>
+<text x="-26" y="-26" class="key tl">2</text>
+</g>
+<g transform="translate(210, 105)" class="key keypos-16">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F3</text>
+<text x="-26" y="-26" class="key tl">3</text>
+</g>
+<g transform="translate(270, 105)" class="key keypos-17">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F4</text>
+<text x="-26" y="-26" class="key tl">4</text>
+</g>
+<g transform="translate(330, 105)" class="key keypos-18">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F5</text>
+<text x="-26" y="-26" class="key tl">5</text>
+</g>
+<g transform="translate(390, 105)" class="key keypos-19">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F6</text>
+<text x="-26" y="-26" class="key tl">6</text>
+</g>
+<g transform="translate(450, 105)" class="key keypos-20">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F7</text>
+<text x="-26" y="-26" class="key tl">7</text>
+</g>
+<g transform="translate(510, 105)" class="key keypos-21">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F8</text>
+<text x="-26" y="-26" class="key tl">8</text>
+</g>
+<g transform="translate(570, 105)" class="key keypos-22">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F9</text>
+<text x="-26" y="-26" class="key tl">9</text>
+</g>
+<g transform="translate(630, 105)" class="key keypos-23">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F10</text>
+<text x="-26" y="-26" class="key tl">0</text>
+</g>
+<g transform="translate(690, 105)" class="key keypos-24">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F11</text>
+<text x="-26" y="-26" class="key tl">-</text>
+</g>
+<g transform="translate(750, 105)" class="key keypos-25">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key"/>
+<text x="0" y="-4" class="key tap">F12</text>
+<text x="-26" y="-26" class="key tl">=</text>
+</g>
+<g transform="translate(825, 105)" class="key trans keypos-26">
+<rect rx="6" ry="6" x="-43" y="-28" width="86" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-37" y="-26" width="74" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Bksp</text>
+</g>
+<g transform="translate(45, 165)" class="key trans keypos-27">
+<rect rx="6" ry="6" x="-43" y="-28" width="86" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-37" y="-26" width="74" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Tab</text>
+</g>
+<g transform="translate(120, 165)" class="key cmd keypos-28">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Esc</text>
+<text x="-26" y="-26" class="key cmd tl">Q</text>
+</g>
+<g transform="translate(180, 165)" class="key noop keypos-29">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">W</text>
+</g>
+<g transform="translate(240, 165)" class="key cmd keypos-30">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Back</text>
+<text x="-26" y="-26" class="key cmd tl">F</text>
+</g>
+<g transform="translate(300, 165)" class="key cmd keypos-31">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Fwd</text>
+<text x="-26" y="-26" class="key cmd tl">P</text>
+</g>
+<g transform="translate(360, 165)" class="key noop keypos-32">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">G</text>
+</g>
+<g transform="translate(420, 165)" class="key nav keypos-33">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">PgUp</text>
+<text x="-26" y="-26" class="key nav tl">J</text>
+</g>
+<g transform="translate(480, 165)" class="key nav keypos-34">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">Home</text>
+<text x="-26" y="-26" class="key nav tl">L</text>
+</g>
+<g transform="translate(540, 165)" class="key nav keypos-35">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">↑</text>
+<text x="-26" y="-26" class="key nav tl">U</text>
+</g>
+<g transform="translate(600, 165)" class="key nav keypos-36">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">End</text>
+<text x="-26" y="-26" class="key nav tl">Y</text>
+</g>
+<g transform="translate(660, 165)" class="key edit keypos-37">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Del</text>
+<text x="-26" y="-26" class="key edit tl">;</text>
+</g>
+<g transform="translate(720, 165)" class="key cmd keypos-38">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Esc</text>
+<text x="-26" y="-26" class="key cmd tl">[</text>
+</g>
+<g transform="translate(780, 165)" class="key edit keypos-39">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Ins</text>
+<text x="-26" y="-26" class="key edit tl">]</text>
+</g>
+<g transform="translate(840, 195)" class="key cmd keypos-40">
+<rect rx="6" ry="6" x="-28" y="-58" width="56" height="116" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-56" width="44" height="104" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">PrtSc</text>
+</g>
+<g transform="translate(52, 225)" class="key held keypos-41">
+<rect rx="6" ry="6" x="-50" y="-28" width="101" height="56" class="key held side"/>
+<rect rx="4" ry="4" x="-44" y="-26" width="89" height="44" class="key held"/>
+<text x="0" y="-4" class="key held tap">Extend</text>
+</g>
+<g transform="translate(135, 225)" class="key mod keypos-42">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key mod"/>
+<text x="0" y="-4" class="key mod tap">Alt</text>
+<text x="-26" y="-26" class="key mod tl">A</text>
+</g>
+<g transform="translate(195, 225)" class="key mod keypos-43">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key mod"/>
+<text x="0" y="-4" class="key mod tap">Win</text>
+<text x="-26" y="-26" class="key mod tl">R</text>
+</g>
+<g transform="translate(255, 225)" class="key mod keypos-44">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key mod"/>
+<text x="0" y="-4" class="key mod tap">Shift</text>
+<text x="-26" y="-26" class="key mod tl">S</text>
+</g>
+<g transform="translate(315, 225)" class="key mod keypos-45">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key mod"/>
+<text x="0" y="-4" class="key mod tap">Ctrl</text>
+<text x="-26" y="-26" class="key mod tl">T</text>
+</g>
+<g transform="translate(375, 225)" class="key noop keypos-46">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">D</text>
+</g>
+<g transform="translate(435, 225)" class="key nav keypos-47">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">PgDn</text>
+<text x="-26" y="-26" class="key nav tl">H</text>
+</g>
+<g transform="translate(495, 225)" class="key nav keypos-48">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">←</text>
+<text x="-26" y="-26" class="key nav tl">N</text>
+</g>
+<g transform="translate(555, 225)" class="key nav keypos-49">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">↓</text>
+<text x="-26" y="-26" class="key nav tl">E</text>
+</g>
+<g transform="translate(615, 225)" class="key nav keypos-50">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key nav"/>
+<text x="0" y="-4" class="key nav tap">→</text>
+<text x="-26" y="-26" class="key nav tl">I</text>
+</g>
+<g transform="translate(675, 225)" class="key edit keypos-51">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Bksp</text>
+<text x="-26" y="-26" class="key edit tl">O</text>
+</g>
+<g transform="translate(735, 225)" class="key cmd keypos-52">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Menu</text>
+<text x="-26" y="-26" class="key cmd tl">&#x27;</text>
+</g>
+<g transform="translate(788, 225)" class="key cmd keypos-53">
+<rect rx="6" ry="6" x="-20" y="-28" width="41" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-14" y="-26" width="29" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Fav</text>
+<text x="-18" y="-26" class="key cmd tl">\</text>
+</g>
+<g transform="translate(38, 285)" class="key trans keypos-54">
+<rect rx="6" ry="6" x="-36" y="-28" width="71" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-30" y="-26" width="59" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Shift</text>
+</g>
+<g transform="translate(105, 285)" class="key noop keypos-55">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">ISO</text>
+</g>
+<g transform="translate(165, 285)" class="key edit keypos-56">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Undo</text>
+<text x="-26" y="-26" class="key edit tl">Z</text>
+</g>
+<g transform="translate(225, 285)" class="key edit keypos-57">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Cut</text>
+<text x="-26" y="-26" class="key edit tl">X</text>
+</g>
+<g transform="translate(285, 285)" class="key edit keypos-58">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Copy</text>
+<text x="-26" y="-26" class="key edit tl">C</text>
+</g>
+<g transform="translate(345, 285)" class="key edit keypos-59">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Paste</text>
+<text x="-26" y="-26" class="key edit tl">V</text>
+</g>
+<g transform="translate(405, 285)" class="key noop keypos-60">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">B</text>
+</g>
+<g transform="translate(465, 285)" class="key noop keypos-61">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">K</text>
+</g>
+<g transform="translate(525, 285)" class="key noop keypos-62">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">M</text>
+</g>
+<g transform="translate(585, 285)" class="key noop keypos-63">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">,</text>
+</g>
+<g transform="translate(645, 285)" class="key noop keypos-64">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key noop side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key noop"/>
+<text x="-26" y="-26" class="key noop tl">.</text>
+</g>
+<g transform="translate(705, 285)" class="key cmd keypos-65">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Compose</text>
+<text x="-26" y="-26" class="key cmd tl">/</text>
+</g>
+<g transform="translate(802, 285)" class="key trans keypos-66">
+<rect rx="6" ry="6" x="-66" y="-28" width="131" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-60" y="-26" width="119" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Shift</text>
+</g>
+<g transform="translate(38, 345)" class="key trans keypos-67">
+<rect rx="6" ry="6" x="-36" y="-28" width="71" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-30" y="-26" width="59" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Ctrl</text>
+</g>
+<g transform="translate(112, 345)" class="key trans keypos-68">
+<rect rx="6" ry="6" x="-36" y="-28" width="71" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-30" y="-26" width="59" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Win</text>
+</g>
+<g transform="translate(188, 345)" class="key trans keypos-69">
+<rect rx="6" ry="6" x="-36" y="-28" width="71" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-30" y="-26" width="59" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Alt</text>
+</g>
+<g transform="translate(412, 345)" class="key edit keypos-70">
+<rect rx="6" ry="6" x="-186" y="-28" width="371" height="56" class="key edit side"/>
+<rect rx="4" ry="4" x="-180" y="-26" width="359" height="44" class="key edit"/>
+<text x="0" y="-4" class="key edit tap">Enter</text>
+<text x="-184" y="-26" class="key edit tl">Space</text>
+</g>
+<g transform="translate(638, 345)" class="key cmd keypos-71">
+<rect rx="6" ry="6" x="-36" y="-28" width="71" height="56" class="key cmd side"/>
+<rect rx="4" ry="4" x="-30" y="-26" width="59" height="44" class="key cmd"/>
+<text x="0" y="-4" class="key cmd tap">Extend2</text>
+<text x="-34" y="-26" class="key cmd tl">AltGr</text>
+</g>
+<g transform="translate(705, 345)" class="key trans keypos-72">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Win</text>
+</g>
+<g transform="translate(765, 345)" class="key trans keypos-73">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-22" y="-26" width="44" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Menu</text>
+</g>
+<g transform="translate(832, 345)" class="key trans keypos-74">
+<rect rx="6" ry="6" x="-36" y="-28" width="71" height="56" class="key trans side"/>
+<rect rx="4" ry="4" x="-30" y="-26" width="59" height="44" class="key trans"/>
+<text x="0" y="-4" class="key trans tap">Ctrl</text>
+</g>
+</g>
+</g>
+</svg>
