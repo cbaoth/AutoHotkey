@@ -1,7 +1,7 @@
 .gitattributes text eol=lf
 .gitignore text eol=lf
 LICENSE text eol=lf
-*.adoc text eol=lf
+*.md text eol=lf
 *.ahk text eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
