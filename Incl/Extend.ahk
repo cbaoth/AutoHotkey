@@ -347,8 +347,9 @@ ExtComposeIsPrefix(seq) {
 ;; }}} - END: Home Row Modifiers ---------------------------------------------
 
 ;; {{{ - Unassigned ----------------------------------------------------------
-;; Former mouse keys, free for reassignment. Swallowed so Extend never types
-;; a letter (same on linux).
+;; Former mouse keys and `, free for reassignment. Swallowed so Extend never
+;; types a character (noop on linux). Extend2 falls through to these.
+*SC029::  ; ` by scan code (a backtick is AHK's escape character)
 *w::
 *g::
 *d::
